@@ -1,0 +1,27 @@
+{
+  "name": "micro-frontend-vite",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Micro Frontend setup with Vite, TypeScript, and React",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:host\" \"npm run dev:remote\" \"npm run dev:shared\"",
+    "dev:host": "npm run dev --workspace=host",
+    "dev:remote": "npm run dev --workspace=remote",
+    "dev:shared": "npm run dev --workspace=shared",
+    "build": "npm run build --workspaces",
+    "build:host": "npm run build --workspace=host",
+    "build:remote": "npm run build --workspace=remote",
+    "build:shared": "npm run build --workspace=shared",
+    "preview:host": "npm run preview --workspace=host",
+    "preview:remote": "npm run preview --workspace=remote"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
